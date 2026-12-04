@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,1362 +5,207 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101216">
 <title>My Wallet</title>
-
 <link rel="manifest" href="./manifest.json">
-
 <style>
-  .download-app-btn {
-  position: fixed;
-  bottom: 22px;
-  right: 18px;
-  z-index: 9999;
-  background: var(--accent);
-  color: #101216;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 20px;
-  font-weight: bold;
-  box-shadow: 0 5px 20px #0005;
-  display: none;
-}
-
-.download-app-btn.show {
-  display: block;
-}
-:root {
-  --bg:#101216;
-  --panel:#191d24;
-  --panel2:#202630;
-  --text:#f4f6fa;
-  --muted:#929baa;
-  --border:#303744;
-  --accent:#72a7ff;
-  --green:#42c98b;
-  --red:#ff7272;
-  --radius:16px;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial, sans-serif;
-}
-body.light {
-  --bg:#f3f5f9;
-  --panel:#fff;
-  --panel2:#edf0f5;
-  --text:#171b23;
-  --muted:#687181;
-  --border:#dce1e9;
-}
-header {
-  padding:22px 18px 10px;
-  max-width:1100px;
-  margin:auto;
-}
-header h1 { margin:0; font-size:25px; }
-header p { color:var(--muted); margin:6px 0 0; font-size:13px; }
-main {
-  max-width:1100px;
-  padding:12px 16px 50px;
-  margin:auto;
-}
-nav {
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:12px 0 18px;
-  scrollbar-width:none;
-}
-nav button {
-  white-space:nowrap;
-  background:var(--panel);
-  color:var(--muted);
-  border:1px solid var(--border);
-  padding:11px 15px;
-  border-radius:12px;
-  cursor:pointer;
-}
-nav button.active {
-  color:var(--text);
-  background:var(--panel2);
-  border-color:var(--accent);
-}
-.page { display:none; }
-.page.active { display:block; }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:13px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:17px;
-  margin-bottom:13px;
-}
-.card h3 {
-  margin:0 0 12px;
-  font-size:14px;
-  color:var(--muted);
-  font-weight:500;
-}
-.amount {
-  font-size:25px;
-  font-weight:700;
-  overflow-wrap:anywhere;
-}
-.small { color:var(--muted); font-size:12px; }
-.green { color:var(--green); }
-.red { color:var(--red); }
-.accent { color:var(--accent); }
-h2 { font-size:20px; margin:10px 0 16px; }
-h3.section-title { margin:22px 0 12px; }
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
-  margin:6px 0 12px;
-  font-size:14px;
-}
-label {
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-}
-button {
-  cursor:pointer;
-  font-size:14px;
-}
-.btn {
-  background:var(--accent);
-  color:#101216;
-  border:0;
-  border-radius:10px;
-  padding:12px 16px;
-  font-weight:700;
-}
-.btn.secondary {
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-.btn.danger {
-  background:#52272c;
-  color:#ffaaaa;
-}
-.btn-row {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:8px;
-}
-.form-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:8px 12px;
-}
-.transaction {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-}
-.transaction:last-child { border-bottom:0; }
-.transaction strong { display:block; font-size:14px; }
-.transaction small { color:var(--muted); display:block; margin-top:5px; }
-.transaction-actions {
-  display:flex;
-  gap:5px;
-}
-.icon-btn {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--text);
-  border-radius:8px;
-  padding:7px 9px;
-}
-.note-row {
-  display:grid;
-  grid-template-columns:1fr 90px 100px;
-  align-items:center;
-  gap:10px;
-  padding:9px 0;
-  border-bottom:1px solid var(--border);
-}
-.note-row input { margin:0; text-align:center; }
-.note-row strong { text-align:right; }
-.progress {
-  height:9px;
-  border-radius:20px;
-  background:var(--panel2);
-  overflow:hidden;
-  margin:12px 0;
-}
-.progress div {
-  height:100%;
-  background:var(--accent);
-}
-canvas {
-  width:100%;
-  max-height:250px;
-}
-.empty {
-  color:var(--muted);
-  text-align:center;
-  padding:25px 5px;
-  font-size:13px;
-}
-.result-line {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:11px 0;
-  border-bottom:1px solid var(--border);
-}
-.result-line:last-child { border:0; }
-.hidden { display:none !important; }
-hr { border:0; border-top:1px solid var(--border); margin:17px 0; }
-@media(max-width:500px) {
-  main { padding-left:12px; padding-right:12px; }
-  .amount { font-size:22px; }
-  .note-row { grid-template-columns:1fr 75px 85px; }
-}
+:root{--bg:#101216;--panel:#191d24;--panel2:#202630;--text:#f4f6fa;--muted:#929baa;--border:#303744;--accent:#72a7ff;--green:#42c98b;--red:#ff7272;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}body.light{--bg:#f3f5f9;--panel:#fff;--panel2:#edf0f5;--text:#171b23;--muted:#687181;--border:#dce1e9}
+header{padding:22px 18px 10px;max-width:1100px;margin:auto}header h1{margin:0;font-size:25px}header p{color:var(--muted);margin:6px 0 0;font-size:13px}
+main{max-width:1100px;padding:12px 16px 50px;margin:auto}nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px;scrollbar-width:none}nav button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--border);padding:11px 15px;border-radius:12px;cursor:pointer}nav button.active{color:var(--text);background:var(--panel2);border-color:var(--accent)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:17px;margin-bottom:13px}.card h3{margin:0 0 12px;font-size:14px;color:var(--muted);font-weight:500}.amount{font-size:25px;font-weight:700;overflow-wrap:anywhere}.small{color:var(--muted);font-size:12px}.green{color:var(--green)}.red{color:var(--red)}.accent{color:var(--accent)}h2{font-size:20px;margin:10px 0 16px}h3.section-title{margin:22px 0 12px}
+input,select,textarea{width:100%;padding:12px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;outline:none;margin:6px 0 12px;font-size:14px}label{display:block;font-size:12px;color:var(--muted)}button{cursor:pointer;font-size:14px}.btn{background:var(--accent);color:#101216;border:0;border-radius:10px;padding:12px 16px;font-weight:700}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}.btn.danger{background:#52272c;color:#ffaaaa}.btn.success{background:#1d5a43;color:#c5ffe3}.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 12px}
+.transaction{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}.transaction:last-child{border-bottom:0}.transaction strong{display:block;font-size:14px}.transaction small{color:var(--muted);display:block;margin-top:5px}.transaction-actions{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap}.icon-btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 9px}.note-row{display:grid;grid-template-columns:1fr 90px 100px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}.note-row input{margin:0;text-align:center}.note-row strong{text-align:right}.progress{height:9px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--accent)}canvas{width:100%;max-height:250px}.empty{color:var(--muted);text-align:center;padding:25px 5px;font-size:13px}.result-line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}.result-line:last-child{border:0}.hidden{display:none!important}hr{border:0;border-top:1px solid var(--border);margin:17px 0}
+.download-app-btn{position:fixed;bottom:22px;right:18px;z-index:9999;background:var(--accent);color:#101216;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;box-shadow:0 5px 20px #0005;display:none}.download-app-btn.show{display:block}
+.status-pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}.status-pill.pending{color:#ffd27a}.status-pill.received{color:var(--green)}.receivable-total{font-size:26px;font-weight:700}.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+@media(max-width:500px){main{padding-left:12px;padding-right:12px}.amount{font-size:22px}.note-row{grid-template-columns:1fr 75px 85px}.transaction{align-items:flex-start}.transaction-actions{max-width:130px}}
 </style>
 </head>
-
 <body>
-<header>
-  <h1>My Wallet</h1>
-  <p>Personal finance tracker</p>
-</header>
-
+<header><h1>My Wallet</h1><p>Personal finance tracker</p></header>
 <main>
 <nav>
-  <button class="active" data-page="dashboard">Overview</button>
-  <button data-page="transactions">Transactions</button>
-  <button data-page="savings">Savings</button>
-  <button data-page="analytics">Analytics</button>
-  <button data-page="cash">Cash Counter</button>
-  <button data-page="settings">Settings</button>
+<button class="active" data-page="dashboard">Overview</button>
+<button data-page="transactions">Transactions</button>
+<button data-page="receivables">Money Receivable</button>
+<button data-page="savings">Savings</button>
+<button data-page="analytics">Analytics</button>
+<button data-page="cash">Cash Counter</button>
+<button data-page="settings">Settings</button>
 </nav>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="page active">
-  <h2>Overview</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Total Balance</h3>
-      <div class="amount" id="totalBalance">Rs. 0.00</div>
-    </div>
-    <div class="card">
-      <h3>Cash Balance</h3>
-      <div class="amount" id="cashBalance">Rs. 0.00</div>
-    </div>
-    <div class="card">
-      <h3>Bank Balance</h3>
-      <div class="amount" id="bankBalance">Rs. 0.00</div>
-    </div>
-    <div class="card">
-      <h3>eZ Cash Balance</h3>
-      <div class="amount" id="ezcashBalance">Rs. 0.00</div>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <h3>This Month's Income</h3>
-      <div class="amount green" id="monthIncome">Rs. 0.00</div>
-    </div>
-    <div class="card">
-      <h3>This Month's Expenses</h3>
-      <div class="amount red" id="monthExpense">Rs. 0.00</div>
-    </div>
-    <div class="card">
-      <h3>This Month's Difference</h3>
-      <div class="amount" id="monthDifference">Rs. 0.00</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Quick Actions</h3>
-    <div class="btn-row">
-      <button class="btn" onclick="openTransaction('income')">+ Income</button>
-      <button class="btn" onclick="openTransaction('expense')">− Expense</button>
-      <button class="btn secondary" onclick="openTransaction('transfer')">Transfer</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Recent Transactions</h3>
-    <div id="recentTransactions"></div>
-  </div>
+<h2>Overview</h2>
+<div class="grid">
+<div class="card"><h3>Total Balance</h3><div class="amount" id="totalBalance">Rs. 0.00</div></div>
+<div class="card"><h3>Cash Balance</h3><div class="amount" id="cashBalance">Rs. 0.00</div></div>
+<div class="card"><h3>Bank Balance</h3><div class="amount" id="bankBalance">Rs. 0.00</div></div>
+<div class="card"><h3>eZ Cash Balance</h3><div class="amount" id="ezcashBalance">Rs. 0.00</div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>This Month's Income</h3><div class="amount green" id="monthIncome">Rs. 0.00</div></div>
+<div class="card"><h3>This Month's Expenses</h3><div class="amount red" id="monthExpense">Rs. 0.00</div></div>
+<div class="card"><h3>This Month's Difference</h3><div class="amount" id="monthDifference">Rs. 0.00</div></div>
+<div class="card"><h3>Still Receivable</h3><div class="amount accent" id="dashboardReceivable">Rs. 0.00</div><p class="small" id="dashboardReceivableCount">0 pending records</p></div>
+</div>
+<div class="card"><h3>Quick Actions</h3><div class="btn-row">
+<button class="btn" onclick="openTransaction('income')">+ Income</button><button class="btn" onclick="openTransaction('expense')">− Expense</button><button class="btn secondary" onclick="openTransaction('transfer')">Transfer</button><button class="btn secondary" onclick="openReceivableForm()">+ Receivable</button>
+</div></div>
+<div class="card"><h3>Recent Transactions</h3><div id="recentTransactions"></div></div>
+<div class="card"><h3>Recent Receivables</h3><div id="recentReceivables"></div></div>
 </section>
 
-<!-- TRANSACTIONS -->
 <section id="transactions" class="page">
-  <h2>Transactions</h2>
-
-  <div class="card">
-    <h3 id="transactionFormTitle">Add Transaction</h3>
-
-    <input type="hidden" id="editId">
-
-    <div class="form-grid">
-      <div>
-        <label>Type</label>
-        <select id="txType" onchange="updateTransactionForm()">
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
-          <option value="transfer">Transfer</option>
-          <option value="adjustment">Balance Adjustment</option>
-        </select>
-      </div>
-      <div>
-        <label>Amount (LKR)</label>
-        <input id="txAmount" type="number" min="0.01" step="0.01" placeholder="Amount">
-      </div>
-      <div>
-        <label>Account</label>
-        <select id="txAccount">
-          <option value="cash">Cash</option>
-          <option value="bank">Bank</option>
-          <option value="ezcash">eZ Cash</option>
-        </select>
-      </div>
-      <div id="toAccountBox" class="hidden">
-        <label>Transfer To</label>
-        <select id="txToAccount">
-          <option value="bank">Bank</option>
-          <option value="cash">Cash</option>
-          <option value="ezcash">eZ Cash</option>
-        </select>
-      </div>
-      <div id="categoryBox">
-        <label>Category</label>
-        <select id="txCategory">
-          <option>Allowance</option>
-          <option>Gift</option>
-          <option>Other Income</option>
-          <option>Food</option>
-          <option>Transport</option>
-          <option>Shopping</option>
-          <option>Personal</option>
-          <option>Internet and Mobile</option>
-          <option>Entertainment</option>
-          <option>Bills</option>
-          <option>Other Expense</option>
-        </select>
-      </div>
-      <div>
-        <label>Date</label>
-        <input id="txDate" type="date">
-      </div>
-    </div>
-
-    <label>Description (optional)</label>
-    <input id="txDescription" placeholder="What was this transaction for?">
-
-    <div class="btn-row">
-      <button class="btn" onclick="saveTransaction()">Save Transaction</button>
-      <button class="btn secondary hidden" id="cancelEdit" onclick="resetTransactionForm()">Cancel Edit</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Transaction History</h3>
-    <input id="searchTransactions" placeholder="Search transactions..." oninput="renderTransactions()">
-    <div class="form-grid">
-      <div>
-        <label>Filter by type</label>
-        <select id="filterType" onchange="renderTransactions()">
-          <option value="all">All Types</option>
-          <option value="income">Income</option>
-          <option value="expense">Expenses</option>
-          <option value="transfer">Transfers</option>
-          <option value="adjustment">Adjustments</option>
-        </select>
-      </div>
-      <div>
-        <label>Filter by account</label>
-        <select id="filterAccount" onchange="renderTransactions()">
-          <option value="all">All Accounts</option>
-          <option value="cash">Cash</option>
-          <option value="bank">Bank</option>
-          <option value="ezcash">eZ Cash</option>
-        </select>
-      </div>
-    </div>
-    <div id="transactionList"></div>
-  </div>
+<h2>Transactions</h2><div class="card">
+<h3 id="transactionFormTitle">Add Transaction</h3><input type="hidden" id="editId">
+<div class="form-grid">
+<div><label>Type</label><select id="txType" onchange="updateTransactionForm()"><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfer</option><option value="adjustment">Balance Adjustment</option></select></div>
+<div><label>Amount (LKR)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="Amount"></div>
+<div><label>Account</label><select id="txAccount"><option value="cash">Cash</option><option value="bank">Bank</option><option value="ezcash">eZ Cash</option></select></div>
+<div id="toAccountBox" class="hidden"><label>Transfer To</label><select id="txToAccount"><option value="bank">Bank</option><option value="cash">Cash</option><option value="ezcash">eZ Cash</option></select></div>
+<div id="categoryBox"><label>Category</label><select id="txCategory"><option>Allowance</option><option>Gift</option><option>Other Income</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Personal</option><option>Internet and Mobile</option><option>Entertainment</option><option>Bills</option><option>Other Expense</option></select></div>
+<div><label>Date</label><input id="txDate" type="date"></div>
+</div>
+<label>Description (optional)</label><input id="txDescription" placeholder="What was this transaction for?">
+<div class="btn-row"><button class="btn" onclick="saveTransaction()">Save Transaction</button><button class="btn secondary hidden" id="cancelEdit" onclick="resetTransactionForm()">Cancel Edit</button></div>
+</div>
+<div class="card"><h3>Transaction History</h3><input id="searchTransactions" placeholder="Search transactions..." oninput="renderTransactions()">
+<div class="form-grid"><div><label>Filter by type</label><select id="filterType" onchange="renderTransactions()"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expenses</option><option value="transfer">Transfers</option><option value="adjustment">Adjustments</option></select></div>
+<div><label>Filter by account</label><select id="filterAccount" onchange="renderTransactions()"><option value="all">All Accounts</option><option value="cash">Cash</option><option value="bank">Bank</option><option value="ezcash">eZ Cash</option></select></div></div><div id="transactionList"></div></div>
 </section>
 
-<!-- SAVINGS -->
+<section id="receivables" class="page">
+<h2>Money Receivable</h2>
+<div class="grid">
+<div class="card"><h3>Total Still Receivable</h3><div class="receivable-total accent" id="receivablePendingTotal">Rs. 0.00</div></div>
+<div class="card"><h3>Total Received</h3><div class="receivable-total green" id="receivableReceivedTotal">Rs. 0.00</div></div>
+<div class="card"><h3>Pending Records</h3><div class="receivable-total" id="receivablePendingCount">0</div></div>
+</div>
+<div class="card" id="receivableFormCard">
+<h3 id="receivableFormTitle">Add Money Receivable</h3><input type="hidden" id="receivableEditId">
+<div class="form-grid">
+<div><label>Amount (LKR)</label><input id="recAmount" type="number" min="0.01" step="0.01" placeholder="Amount"></div>
+<div><label>Who owes the money?</label><input id="recPerson" placeholder="Person / business name"></div>
+<div><label>What is it for?</label><input id="recPurpose" placeholder="Short loan, borrowed cash, expense..."></div>
+<div><label>Paid from account</label><select id="recAccount"><option value="cash">Cash</option><option value="bank">Bank</option><option value="ezcash">eZ Cash</option></select></div>
+<div><label>Date given / recorded</label><input id="recDate" type="date"></div>
+<div><label>Expected date (optional)</label><input id="recDueDate" type="date"></div>
+</div>
+<label>Notes (optional)</label><textarea id="recNotes" rows="2" placeholder="Additional details"></textarea>
+<div class="btn-row"><button class="btn" onclick="saveReceivable()">Save Receivable</button><button class="btn secondary hidden" id="cancelReceivableEdit" onclick="resetReceivableForm()">Cancel Edit</button></div>
+<p class="small">Saving a new receivable deducts the amount from the selected account. Recording a repayment adds it back to the account you choose.</p>
+</div>
+<div class="card"><h3>Filter Receivables</h3>
+<input id="recSearch" placeholder="Search person, purpose or notes..." oninput="renderReceivables()">
+<div class="filter-grid">
+<div><label>Status</label><select id="recStatusFilter" onchange="renderReceivables()"><option value="all">All statuses</option><option value="pending">Pending</option><option value="partial">Partially received</option><option value="received">Fully received</option></select></div>
+<div><label>Person</label><input id="recPersonFilter" placeholder="Filter by person" oninput="renderReceivables()"></div>
+<div><label>Purpose</label><input id="recPurposeFilter" placeholder="Filter by purpose" oninput="renderReceivables()"></div>
+<div><label>Minimum amount (LKR)</label><input id="recMin" type="number" min="0" placeholder="0" oninput="renderReceivables()"></div>
+<div><label>Maximum amount (LKR)</label><input id="recMax" type="number" min="0" placeholder="No limit" oninput="renderReceivables()"></div>
+<div><label>From date</label><input id="recFrom" type="date" onchange="renderReceivables()"></div>
+<div><label>To date</label><input id="recTo" type="date" onchange="renderReceivables()"></div>
+</div>
+<div class="btn-row"><button class="btn secondary" onclick="clearReceivableFilters()">Clear Filters</button></div>
+</div>
+<div class="card"><h3>Receivable Records</h3><div id="receivableList"></div></div>
+</section>
+
 <section id="savings" class="page">
-  <h2>Savings Goals</h2>
-
-  <div class="card">
-    <h3>Create a Savings Goal</h3>
-    <label>Goal Name</label>
-    <input id="goalName" placeholder="Example: New phone">
-    <label>Target Amount (LKR)</label>
-    <input id="goalTarget" type="number" min="1" placeholder="Target amount">
-    <button class="btn" onclick="addGoal()">Create Goal</button>
-  </div>
-
-  <div id="goalsList"></div>
+<h2>Savings Goals</h2><div class="card"><h3>Create a Savings Goal</h3><label>Goal Name</label><input id="goalName" placeholder="Example: New phone"><label>Target Amount (LKR)</label><input id="goalTarget" type="number" min="1" placeholder="Target amount"><button class="btn" onclick="addGoal()">Create Goal</button></div><div id="goalsList"></div>
 </section>
 
-<!-- ANALYTICS -->
 <section id="analytics" class="page">
-  <h2>Analytics</h2>
-
-  <div class="card">
-    <h3>Monthly Overview</h3>
-    <label>Select Month</label>
-    <input type="month" id="analyticsMonth" onchange="renderAnalytics()">
-    <div class="grid">
-      <div>
-        <p class="small">Income</p>
-        <div class="amount green" id="analyticsIncome">Rs. 0</div>
-      </div>
-      <div>
-        <p class="small">Expenses</p>
-        <div class="amount red" id="analyticsExpense">Rs. 0</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Expense Categories</h3>
-    <div id="categoryAnalytics"></div>
-  </div>
-
-  <div class="card">
-    <h3>Income vs Expenses</h3>
-    <canvas id="analyticsChart" height="180"></canvas>
-  </div>
+<h2>Analytics</h2><div class="card"><h3>Monthly Overview</h3><label>Select Month</label><input type="month" id="analyticsMonth" onchange="renderAnalytics()"><div class="grid"><div><p class="small">Income</p><div class="amount green" id="analyticsIncome">Rs. 0</div></div><div><p class="small">Expenses</p><div class="amount red" id="analyticsExpense">Rs. 0</div></div></div></div>
+<div class="card"><h3>Expense Categories</h3><div id="categoryAnalytics"></div></div><div class="card"><h3>Income vs Expenses</h3><canvas id="analyticsChart" height="180"></canvas></div>
 </section>
 
-<!-- CASH COUNTER -->
 <section id="cash" class="page">
-  <h2>Cash Counter</h2>
-
-  <div class="card">
-    <h3>Count Your Physical Cash</h3>
-    <p class="small">Enter the number of notes you physically have. This counter does not create transactions or change your wallet balance.</p>
-
-    <div id="noteRows"></div>
-
-    <hr>
-
-    <div class="result-line">
-      <span>Physical Cash Total</span>
-      <strong id="physicalCash">Rs. 0.00</strong>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Cash Reconciliation</h3>
-    <p class="small">Compare your physical cash with the cash balance recorded through your wallet transactions.</p>
-
-    <div class="result-line">
-      <span>Recorded Cash Balance</span>
-      <strong id="recordedCash">Rs. 0.00</strong>
-    </div>
-
-    <div class="result-line">
-      <span>Physical Cash</span>
-      <strong id="reconcilePhysical">Rs. 0.00</strong>
-    </div>
-
-    <div class="result-line">
-      <span>Difference</span>
-      <strong id="cashDifference">Rs. 0.00</strong>
-    </div>
-
-    <hr>
-    <div id="cashStatus" class="amount">Balanced</div>
-    <p id="cashStatusDescription" class="small">Your physical cash matches your recorded cash balance.</p>
-  </div>
+<h2>Cash Counter</h2><div class="card"><h3>Count Your Physical Cash</h3><p class="small">This counter does not create transactions or change your wallet balance.</p><div id="noteRows"></div><hr><div class="result-line"><span>Physical Cash Total</span><strong id="physicalCash">Rs. 0.00</strong></div></div>
+<div class="card"><h3>Cash Reconciliation</h3><p class="small">Compare physical cash with the recorded cash balance.</p><div class="result-line"><span>Recorded Cash Balance</span><strong id="recordedCash">Rs. 0.00</strong></div><div class="result-line"><span>Physical Cash</span><strong id="reconcilePhysical">Rs. 0.00</strong></div><div class="result-line"><span>Difference</span><strong id="cashDifference">Rs. 0.00</strong></div><hr><div id="cashStatus" class="amount">Balanced</div><p id="cashStatusDescription" class="small">Your physical cash matches your recorded cash balance.</p></div>
 </section>
 
-<!-- SETTINGS -->
 <section id="settings" class="page">
-  <h2>Settings</h2>
-
-  <div class="card">
-    <h3>Opening Balances</h3>
-    <p class="small">Set the starting balance of each account. Opening balances are not counted as income.</p>
-
-    <label>Cash (LKR)</label>
-    <input type="number" id="openingCash" step="0.01">
-
-    <label>Bank (LKR)</label>
-    <input type="number" id="openingBank" step="0.01">
-
-    <label>eZ Cash (LKR)</label>
-    <input type="number" id="openingEzcash" step="0.01">
-
-    <button class="btn" onclick="saveOpeningBalances()">Save Opening Balances</button>
-  </div>
-
-  <div class="card">
-    <h3>Appearance</h3>
-    <label>Theme</label>
-    <select id="themeSelect" onchange="setTheme(this.value)">
-      <option value="dark">Dark</option>
-      <option value="light">Light</option>
-    </select>
-
-    <label>Accent Colour</label>
-    <input type="color" id="accentColor" onchange="setAccent(this.value)">
-  </div>
-
-  <div class="card">
-    <h3>Backup and Restore</h3>
-    <p class="small">Download a backup before changing devices or replacing your app.</p>
-    <div class="btn-row">
-      <button class="btn" onclick="exportBackup()">Download Backup</button>
-      <button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
-      <button class="btn secondary" onclick="exportCSV()">Export CSV</button>
-    </div>
-    <input type="file" id="restoreFile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
-  </div>
-
-  <div class="card">
-    <h3>Data Storage</h3>
-    <p class="small">Your wallet information is stored in this browser on this device. GitHub Pages does not automatically sync your wallet between devices. Keep regular backups.</p>
-  </div>
+<h2>Settings</h2><div class="card"><h3>Opening Balances</h3><p class="small">Opening balances are not counted as income.</p>
+<label>Cash (LKR)</label><input type="number" id="openingCash" step="0.01"><label>Bank (LKR)</label><input type="number" id="openingBank" step="0.01"><label>eZ Cash (LKR)</label><input type="number" id="openingEzcash" step="0.01"><button class="btn" onclick="saveOpeningBalances()">Save Opening Balances</button></div>
+<div class="card"><h3>Appearance</h3><label>Theme</label><select id="themeSelect" onchange="setTheme(this.value)"><option value="dark">Dark</option><option value="light">Light</option></select><label>Accent Colour</label><input type="color" id="accentColor" onchange="setAccent(this.value)"></div>
+<div class="card"><h3>Backup and Restore</h3><p class="small">Download a backup before changing devices or replacing your app.</p><div class="btn-row"><button class="btn" onclick="exportBackup()">Download Backup</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button><button class="btn secondary" onclick="exportCSV()">Export CSV</button></div><input type="file" id="restoreFile" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></div>
+<div class="card"><h3>Data Storage</h3><p class="small">Your wallet information is stored in this browser on this device. GitHub Pages does not automatically sync between devices. Keep regular backups.</p></div>
 </section>
-
 </main>
 
+<button id="downloadAppBtn" class="download-app-btn">↓ Download My Wallet</button>
 <script>
-/* =========================
-   DATA AND STORAGE
-========================= */
-
-const STORAGE_KEY = "my_wallet_complete_v1";
-const ACCOUNTS = ["cash","bank","ezcash"];
-const NOTES = [5000,2000,1000,500,100,50,20];
-
-function number(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : 0;
-}
-
-function today() {
-  return new Date().toISOString().slice(0,10);
-}
-
-function currentMonth() {
-  return today().slice(0,7);
-}
-
-function money(value) {
-  return "Rs. " + number(value).toLocaleString("en-LK", {
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  });
-}
-
-function defaultData() {
-  return {
-    opening:{cash:0,bank:0,ezcash:0},
-    transactions:[],
-    settings:{theme:"dark",accent:"#72a7ff"},
-    dashboard:{},
-    notes:{},
-    goals:[]
-  };
-}
-
-function loadData() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return defaultData();
-
-    const parsed = JSON.parse(saved);
-    const defaults = defaultData();
-
-    return {
-      ...defaults,
-      ...parsed,
-      opening:{...defaults.opening,...(parsed.opening || {})},
-      settings:{...defaults.settings,...(parsed.settings || {})},
-      notes:parsed.notes || {},
-      transactions:Array.isArray(parsed.transactions) ? parsed.transactions : [],
-      goals:Array.isArray(parsed.goals) ? parsed.goals : []
-    };
-  } catch(error) {
-    alert("Your saved wallet data could not be read. Do not clear your browser data. Check your backup.");
-    return defaultData();
-  }
-}
-
-let data = loadData();
-
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-/* =========================
-   NAVIGATION
-========================= */
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-
-    button.classList.add("active");
-    document.getElementById(button.dataset.page).classList.add("active");
-
-    renderAll();
-  });
-});
-
-/* =========================
-   BALANCE CALCULATION
-========================= */
-
-function balances() {
-  const result = {
-    cash:number(data.opening.cash),
-    bank:number(data.opening.bank),
-    ezcash:number(data.opening.ezcash)
-  };
-
-  const currentDate = today();
-
-  const sorted = [...data.transactions]
-    .filter(tx =>
-      tx.date &&
-      tx.date <= currentDate &&
-      ACCOUNTS.includes(tx.account)
-    )
-    .sort((a,b) =>
-      (a.date || "").localeCompare(b.date || "") ||
-      number(a.created)-number(b.created)
-    );
-
-  sorted.forEach(tx => {
-    const amount = number(tx.amount);
-
-    if (tx.type === "income") {
-      result[tx.account] += amount;
-    }
-
-    else if (tx.type === "expense") {
-      result[tx.account] -= amount;
-    }
-
-    else if (tx.type === "transfer") {
-      if (!ACCOUNTS.includes(tx.toAccount)) return;
-      result[tx.account] -= amount;
-      result[tx.toAccount] += amount;
-    }
-
-    else if (tx.type === "adjustment") {
-      result[tx.account] = amount;
-    }
-  });
-
-  return result;
-}
-
-/* =========================
-   TRANSACTIONS
-========================= */
-
-function openTransaction(type) {
-  document.querySelector('[data-page="transactions"]').click();
-  resetTransactionForm();
-  document.getElementById("txType").value = type;
-  updateTransactionForm();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function updateTransactionForm() {
-  const type = document.getElementById("txType").value;
-  document.getElementById("toAccountBox").classList.toggle("hidden",type !== "transfer");
-  document.getElementById("categoryBox").classList.toggle("hidden",type === "transfer" || type === "adjustment");
-}
-
-function resetTransactionForm() {
-  document.getElementById("editId").value = "";
-  document.getElementById("txType").value = "income";
-  document.getElementById("txAmount").value = "";
-  document.getElementById("txAccount").value = "cash";
-  document.getElementById("txToAccount").value = "bank";
-  document.getElementById("txCategory").value = "Allowance";
-  document.getElementById("txDescription").value = "";
-  document.getElementById("txDate").value = today();
-  document.getElementById("transactionFormTitle").textContent = "Add Transaction";
-  document.getElementById("cancelEdit").classList.add("hidden");
-  updateTransactionForm();
-}
-
-function saveTransaction() {
-  const id = document.getElementById("editId").value;
-  const type = document.getElementById("txType").value;
-  const amount = number(document.getElementById("txAmount").value);
-  const account = document.getElementById("txAccount").value;
-  const toAccount = document.getElementById("txToAccount").value;
-  const category = document.getElementById("txCategory").value;
-  const description = document.getElementById("txDescription").value.trim();
-  const date = document.getElementById("txDate").value;
-
-  if (amount <= 0) {
-    alert("Enter a valid amount.");
-    return;
-  }
-
-  if (!date) {
-    alert("Choose a date.");
-    return;
-  }
-
-  if (type === "transfer" && account === toAccount) {
-    alert("Choose two different accounts.");
-    return;
-  }
-
-  if (type === "adjustment" && amount < 0) {
-    alert("Enter a valid balance.");
-    return;
-  }
-
-  const existing = id
-    ? data.transactions.find(tx => String(tx.id) === String(id))
-    : null;
-
-  const transaction = {
-    id: existing ? existing.id : Date.now().toString(),
-    type,
-    amount,
-    account,
-    toAccount:type === "transfer" ? toAccount : "",
-    category:type === "income" || type === "expense" ? category : "",
-    description,
-    date,
-    created:existing ? existing.created : Date.now()
-  };
-
-  if (existing) {
-    const index = data.transactions.indexOf(existing);
-    data.transactions[index] = transaction;
-  } else {
-    data.transactions.push(transaction);
-  }
-
-  saveData();
-  resetTransactionForm();
-  renderAll();
-  alert("Transaction saved.");
-}
-
-function editTransaction(id) {
-  const tx = data.transactions.find(item => String(item.id) === String(id));
-  if (!tx) return;
-
-  document.querySelector('[data-page="transactions"]').click();
-
-  document.getElementById("editId").value = tx.id;
-  document.getElementById("txType").value = tx.type;
-  document.getElementById("txAmount").value = tx.amount;
-  document.getElementById("txAccount").value = tx.account;
-  document.getElementById("txToAccount").value = tx.toAccount || "bank";
-  document.getElementById("txCategory").value = tx.category || "Other Income";
-  document.getElementById("txDescription").value = tx.description || "";
-  document.getElementById("txDate").value = tx.date || today();
-
-  document.getElementById("transactionFormTitle").textContent = "Edit Transaction";
-  document.getElementById("cancelEdit").classList.remove("hidden");
-
-  updateTransactionForm();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function deleteTransaction(id) {
-  if (!confirm("Delete this transaction? This will change your calculated balances.")) return;
-
-  data.transactions = data.transactions.filter(tx => String(tx.id) !== String(id));
-  saveData();
-  renderAll();
-}
-
-function accountName(account) {
-  return {
-    cash:"Cash",
-    bank:"Bank",
-    ezcash:"eZ Cash"
-  }[account] || account;
-}
-
-function renderTransactionItem(tx) {
-  let sign = "";
-  let color = "";
-
-  if (tx.type === "income") {
-    sign = "+";
-    color = "green";
-  } else if (tx.type === "expense") {
-    sign = "−";
-    color = "red";
-  }
-
-  let title = tx.description || tx.category || tx.type;
-  if (tx.type === "transfer") {
-    title = accountName(tx.account) + " → " + accountName(tx.toAccount);
-  }
-
-  if (tx.type === "adjustment") title = "Balance Adjustment";
-
-  return `
-    <div class="transaction">
-      <div style="min-width:0;flex:1">
-        <strong>${escapeHTML(title)}</strong>
-        <small>${escapeHTML(tx.date || "")} · ${escapeHTML(accountName(tx.account))}${tx.category ? " · " + escapeHTML(tx.category) : ""}</small>
-      </div>
-      <div style="text-align:right">
-        <strong class="${color}">${sign}${money(tx.amount)}</strong>
-        <div class="transaction-actions">
-          <button class="icon-btn" onclick="editTransaction('${escapeHTML(String(tx.id))}')">Edit</button>
-          <button class="icon-btn" onclick="deleteTransaction('${escapeHTML(String(tx.id))}')">×</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderTransactions() {
-  const search = document.getElementById("searchTransactions").value.toLowerCase();
-  const typeFilter = document.getElementById("filterType").value;
-  const accountFilter = document.getElementById("filterAccount").value;
-
-  const filtered = [...data.transactions]
-    .filter(tx => {
-      const text = [
-        tx.description,tx.category,tx.type,tx.account,tx.toAccount,tx.date
-      ].join(" ").toLowerCase();
-
-      return text.includes(search) &&
-        (typeFilter === "all" || tx.type === typeFilter) &&
-        (accountFilter === "all" || tx.account === accountFilter || tx.toAccount === accountFilter);
-    })
-    .sort((a,b) => (b.date || "").localeCompare(a.date || "") || number(b.created)-number(a.created));
-
-  document.getElementById("transactionList").innerHTML =
-    filtered.length
-      ? filtered.map(renderTransactionItem).join("")
-      : '<div class="empty">No transactions found.</div>';
-}
-
-/* =========================
-   DASHBOARD
-========================= */
-
-function monthTotals(month) {
-  const result = {income:0,expense:0};
-
-  data.transactions.forEach(tx => {
-    if (!tx.date || tx.date.slice(0,7) !== month) return;
-
-    if (tx.type === "income") result.income += number(tx.amount);
-    if (tx.type === "expense") result.expense += number(tx.amount);
-  });
-
-  return result;
-}
-
-function renderDashboard() {
-  const b = balances();
-
-  document.getElementById("cashBalance").textContent = money(b.cash);
-  document.getElementById("bankBalance").textContent = money(b.bank);
-  document.getElementById("ezcashBalance").textContent = money(b.ezcash);
-
-  document.getElementById("totalBalance").textContent =
-    money(b.cash + b.bank + b.ezcash);
-
-  const totals = monthTotals(currentMonth());
-
-  document.getElementById("monthIncome").textContent = money(totals.income);
-  document.getElementById("monthExpense").textContent = money(totals.expense);
-  document.getElementById("monthDifference").textContent =
-    money(totals.income - totals.expense);
-
-  const recent = [...data.transactions]
-    .sort((a,b) => (b.date || "").localeCompare(a.date || "") || number(b.created)-number(a.created))
-    .slice(0,5);
-
-  document.getElementById("recentTransactions").innerHTML =
-    recent.length
-      ? recent.map(renderTransactionItem).join("")
-      : '<div class="empty">No transactions yet.</div>';
-}
-
-/* =========================
-   SAVINGS GOALS
-========================= */
-
-function addGoal() {
-  const name = document.getElementById("goalName").value.trim();
-  const target = number(document.getElementById("goalTarget").value);
-
-  if (!name || target <= 0) {
-    alert("Enter a goal name and a valid target amount.");
-    return;
-  }
-
-  data.goals.push({
-    id:Date.now().toString(),
-    name,
-    target,
-    saved:0
-  });
-
-  document.getElementById("goalName").value = "";
-  document.getElementById("goalTarget").value = "";
-
-  saveData();
-  renderGoals();
-}
-
-function updateGoal(id, direction) {
-  const goal = data.goals.find(g => String(g.id) === String(id));
-  if (!goal) return;
-
-  const amount = number(prompt("Enter amount to " + (direction > 0 ? "add" : "remove") + ":"));
-
-  if (!amount || amount <= 0) return;
-
-  if (direction < 0 && amount > goal.saved) {
-    alert("You cannot remove more than the saved amount.");
-    return;
-  }
-
-  goal.saved += amount * direction;
-  saveData();
-  renderGoals();
-}
-
-function deleteGoal(id) {
-  if (!confirm("Delete this savings goal?")) return;
-  data.goals = data.goals.filter(g => String(g.id) !== String(id));
-  saveData();
-  renderGoals();
-}
-
-function renderGoals() {
-  const container = document.getElementById("goalsList");
-
-  if (!data.goals.length) {
-    container.innerHTML = '<div class="card empty">No savings goals yet.</div>';
-    return;
-  }
-
-  container.innerHTML = data.goals.map(goal => {
-    const percentage = Math.min(100,Math.max(0,goal.saved / goal.target * 100));
-
-    return `
-      <div class="card">
-        <h3>${escapeHTML(goal.name)}</h3>
-        <div class="amount">${money(goal.saved)}</div>
-        <p class="small">Target: ${money(goal.target)}</p>
-        <div class="progress"><div style="width:${percentage}%"></div></div>
-        <p class="small">${percentage.toFixed(1)}% completed · ${money(Math.max(0,goal.target-goal.saved))} remaining</p>
-        <div class="btn-row">
-          <button class="btn" onclick="updateGoal('${escapeHTML(String(goal.id))}',1)">Add Savings</button>
-          <button class="btn secondary" onclick="updateGoal('${escapeHTML(String(goal.id))}',-1)">Remove Savings</button>
-          <button class="btn danger" onclick="deleteGoal('${escapeHTML(String(goal.id))}')">Delete</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-/* =========================
-   ANALYTICS
-========================= */
-
-function renderAnalytics() {
-  const month = document.getElementById("analyticsMonth").value || currentMonth();
-  const totals = monthTotals(month);
-
-  document.getElementById("analyticsIncome").textContent = money(totals.income);
-  document.getElementById("analyticsExpense").textContent = money(totals.expense);
-
-  const categories = {};
-
-  data.transactions.forEach(tx => {
-    if (tx.type !== "expense" || !tx.date || tx.date.slice(0,7) !== month) return;
-
-    const category = tx.category || "Other Expense";
-    categories[category] = (categories[category] || 0) + number(tx.amount);
-  });
-
-  const sorted = Object.entries(categories).sort((a,b) => b[1]-a[1]);
-
-  document.getElementById("categoryAnalytics").innerHTML =
-    sorted.length
-      ? sorted.map(([name,value]) => `
-        <div class="result-line">
-          <span>${escapeHTML(name)}</span>
-          <strong>${money(value)}</strong>
-        </div>
-      `).join("")
-      : '<div class="empty">No expenses for this month.</div>';
-
-  drawChart(totals);
-}
-
-function drawChart(totals) {
-  const canvas = document.getElementById("analyticsChart");
-  const ctx = canvas.getContext("2d");
-
-  const width = canvas.width = canvas.clientWidth * (window.devicePixelRatio || 1);
-  const height = canvas.height = 180 * (window.devicePixelRatio || 1);
-
-  ctx.clearRect(0,0,width,height);
-
-  const max = Math.max(totals.income,totals.expense,1);
-  const barWidth = Math.min(90,width/4);
-  const base = height - 25;
-  const scale = (height - 65) / max;
-
-  const incomeHeight = totals.income * scale;
-  const expenseHeight = totals.expense * scale;
-
-  ctx.fillStyle = "#42c98b";
-  ctx.fillRect(width*0.28-barWidth/2,base-incomeHeight,barWidth,incomeHeight);
-
-  ctx.fillStyle = "#ff7272";
-  ctx.fillRect(width*0.72-barWidth/2,base-expenseHeight,barWidth,expenseHeight);
-
-  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--text");
-  ctx.font = "13px Arial";
-  ctx.textAlign = "center";
-
-  ctx.fillText("Income",width*0.28,height-7);
-  ctx.fillText("Expenses",width*0.72,height-7);
-}
-
-/* =========================
-   CASH COUNTER
-========================= */
-
-function renderNoteRows() {
-  document.getElementById("noteRows").innerHTML = NOTES.map(note => `
-    <div class="note-row">
-      <span>Rs. ${note.toLocaleString("en-LK")}</span>
-      <input
-        type="number"
-        min="0"
-        step="1"
-        id="note-${note}"
-        value="${Math.max(0,Math.floor(number(data.notes[note])))}"
-        aria-label="Number of ${note} rupee notes"
-        oninput="updateCashCounter()"
-      >
-      <strong id="note-total-${note}">Rs. 0</strong>
-    </div>
-  `).join("");
-
-  updateCashCounter();
-}
-
-function physicalCashTotal() {
-  return NOTES.reduce((total,note) => {
-    const quantity = Math.max(0,Math.floor(number(data.notes[note])));
-    return total + note * quantity;
-  },0);
-}
-
-function updateCashCounter() {
-  let total = 0;
-
-  NOTES.forEach(note => {
-    const input = document.getElementById("note-" + note);
-    if (!input) return;
-
-    const quantity = Math.max(0,Math.floor(number(input.value)));
-    data.notes[note] = quantity;
-
-    const noteTotal = note * quantity;
-    total += noteTotal;
-
-    document.getElementById("note-total-" + note).textContent = money(noteTotal);
-  });
-
-  document.getElementById("physicalCash").textContent = money(total);
-
-  /*
-    IMPORTANT:
-    Cash Counter only reads and compares balances.
-    It NEVER creates a transaction or changes wallet balances.
-  */
-
-  const recorded = balances().cash;
-  const difference = total - recorded;
-
-  document.getElementById("recordedCash").textContent = money(recorded);
-  document.getElementById("reconcilePhysical").textContent = money(total);
-
-  const differenceElement = document.getElementById("cashDifference");
-  const status = document.getElementById("cashStatus");
-  const description = document.getElementById("cashStatusDescription");
-
-  differenceElement.textContent =
-    (difference > 0 ? "+" : "") + money(difference);
-
-  differenceElement.className =
-    difference === 0 ? "green" : difference > 0 ? "accent" : "red";
-
-  if (Math.abs(difference) < 0.005) {
-    status.textContent = "Balanced";
-    status.className = "amount green";
-    description.textContent = "Your physical cash matches your recorded cash balance.";
-  } else if (difference > 0) {
-    status.textContent = "Extra Cash";
-    status.className = "amount accent";
-    description.textContent = "You have " + money(difference) + " more physical cash than your recorded cash balance.";
-  } else {
-    status.textContent = "Cash Shortage";
-    status.className = "amount red";
-    description.textContent = "You have " + money(Math.abs(difference)) + " less physical cash than your recorded cash balance.";
-  }
-
-  saveData();
-}
-
-/* =========================
-   SETTINGS
-========================= */
-
-function saveOpeningBalances() {
-  data.opening.cash = number(document.getElementById("openingCash").value);
-  data.opening.bank = number(document.getElementById("openingBank").value);
-  data.opening.ezcash = number(document.getElementById("openingEzcash").value);
-
-  saveData();
-  renderAll();
-  alert("Opening balances saved.");
-}
-
-function setTheme(theme) {
-  data.settings.theme = theme;
-  saveData();
-  applyAppearance();
-}
-
-function setAccent(color) {
-  data.settings.accent = color;
-  saveData();
-  applyAppearance();
-}
-
-function applyAppearance() {
-  document.body.classList.toggle("light",data.settings.theme === "light");
-  document.documentElement.style.setProperty("--accent",data.settings.accent || "#72a7ff");
-
-  document.getElementById("themeSelect").value = data.settings.theme || "dark";
-  document.getElementById("accentColor").value = data.settings.accent || "#72a7ff";
-}
-
-/* =========================
-   BACKUP AND RESTORE
-========================= */
-
-function downloadFile(filename,content,type) {
-  const blob = new Blob([content],{type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-function exportBackup() {
-  downloadFile(
-    "my-wallet-backup-" + today() + ".json",
-    JSON.stringify(data,null,2),
-    "application/json"
-  );
-}
-
-function restoreBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    try {
-      const restored = JSON.parse(reader.result);
-
-      if (!restored || !Array.isArray(restored.transactions) || !restored.opening) {
-        throw new Error("Invalid backup");
-      }
-
-      if (!confirm("Restore this backup? Your current wallet data will be replaced.")) return;
-
-      data = {
-        ...defaultData(),
-        ...restored,
-        opening:{...defaultData().opening,...restored.opening},
-        settings:{...defaultData().settings,...(restored.settings || {})},
-        transactions:restored.transactions,
-        notes:restored.notes || {},
-        goals:Array.isArray(restored.goals) ? restored.goals : []
-      };
-
-      saveData();
-      location.reload();
-    } catch(error) {
-      alert("This file is not a valid My Wallet backup.");
-    }
-  };
-
-  reader.readAsText(file);
-  event.target.value = "";
-}
-
-function exportCSV() {
-  const rows = [
-    ["Date","Type","Amount","Account","Transfer To","Category","Description"]
-  ];
-
-  data.transactions.forEach(tx => {
-    rows.push([
-      tx.date || "",
-      tx.type || "",
-      tx.amount || 0,
-      accountName(tx.account),
-      accountName(tx.toAccount),
-      tx.category || "",
-      tx.description || ""
-    ]);
-  });
-
-  const csv = rows.map(row =>
-    row.map(value => '"' + String(value).replace(/"/g,'""') + '"').join(",")
-  ).join("\n");
-
-  downloadFile("my-wallet-transactions-" + today() + ".csv",csv,"text/csv;charset=utf-8");
-}
-
-/* =========================
-   UTILITIES
-========================= */
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g,char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-}
-
-/* =========================
-   RENDER ALL
-========================= */
-
-function renderAll() {
-  renderDashboard();
-  renderTransactions();
-  renderGoals();
-  renderAnalytics();
-  renderNoteRows();
-
-  document.getElementById("openingCash").value = data.opening.cash;
-  document.getElementById("openingBank").value = data.opening.bank;
-  document.getElementById("openingEzcash").value = data.opening.ezcash;
-}
-
-document.getElementById("txDate").value = today();
-document.getElementById("analyticsMonth").value = currentMonth();
-
-applyAppearance();
-updateTransactionForm();
-renderAll();
-
-/* =========================
-   PWA SERVICE WORKER
-========================= */
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load",() => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
-      console.log("Service worker registration failed:",error);
-    });
-  });
-}
-  /* DOWNLOAD / INSTALL BUTTON */
-
-let installPrompt = null;
-
-const downloadBtn = document.getElementById("downloadAppBtn");
-
-let appInstalled =
-  window.matchMedia("(display-mode: standalone)").matches ||
-  window.navigator.standalone === true;
-
-function updateDownloadButton() {
-  const scrolledDown = window.scrollY > 150;
-
-  if (scrolledDown && !appInstalled && installPrompt) {
-    downloadBtn.classList.add("show");
-  } else {
-    downloadBtn.classList.remove("show");
-  }
-}
-
-window.addEventListener("scroll", updateDownloadButton);
-
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  installPrompt = event;
-  updateDownloadButton();
-});
-
-downloadBtn.addEventListener("click", async () => {
-  if (!installPrompt) return;
-
-  installPrompt.prompt();
-
-  const result = await installPrompt.userChoice;
-
-  if (result.outcome === "accepted") {
-    downloadBtn.classList.remove("show");
-  }
-
-  installPrompt = null;
-});
-
-window.addEventListener("appinstalled", () => {
-  appInstalled = true;
-  downloadBtn.classList.remove("show");
-});
+const STORAGE_KEY="my_wallet_complete_v1",ACCOUNTS=["cash","bank","ezcash"],NOTES=[5000,2000,1000,500,100,50,20];
+function number(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function currentMonth(){return today().slice(0,7)}
+function money(v){return "Rs. "+number(v).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function defaultData(){return{opening:{cash:0,bank:0,ezcash:0},transactions:[],receivables:[],settings:{theme:"dark",accent:"#72a7ff"},dashboard:{},notes:{},goals:[]}}
+function loadData(){try{const s=localStorage.getItem(STORAGE_KEY);if(!s)return defaultData();const p=JSON.parse(s),d=defaultData();return{...d,...p,opening:{...d.opening,...(p.opening||{})},settings:{...d.settings,...(p.settings||{})},notes:p.notes||{},transactions:Array.isArray(p.transactions)?p.transactions:[],receivables:Array.isArray(p.receivables)?p.receivables:[],goals:Array.isArray(p.goals)?p.goals:[]}}catch(e){alert("Saved wallet data could not be read. Do not clear browser data; check your backup.");return defaultData()}}
+let data=loadData();function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active");renderAll()}));
+function balances(){const r={cash:number(data.opening.cash),bank:number(data.opening.bank),ezcash:number(data.opening.ezcash)},now=today();[...data.transactions].filter(t=>t.date&&t.date<=now&&ACCOUNTS.includes(t.account)).sort((a,b)=>(a.date||"").localeCompare(b.date||"")||number(a.created)-number(b.created)).forEach(t=>{const a=number(t.amount);if(t.type==="income")r[t.account]+=a;else if(t.type==="expense")r[t.account]-=a;else if(t.type==="transfer"&&ACCOUNTS.includes(t.toAccount)){r[t.account]-=a;r[t.toAccount]+=a}else if(t.type==="adjustment")r[t.account]=a});
+/* Money lent reduces the source account; repayments increase the receiving account. These are balance movements, not income/expense. */
+(data.receivables||[]).forEach(rec=>{if(rec.sourceAccount&&ACCOUNTS.includes(rec.sourceAccount)&&rec.date&&rec.date<=now)r[rec.sourceAccount]-=number(rec.amount);(rec.payments||[]).forEach(p=>{if(p.date&&p.date<=now&&ACCOUNTS.includes(p.account))r[p.account]+=number(p.amount)})});return r}
+function openTransaction(type){document.querySelector('[data-page="transactions"]').click();resetTransactionForm();document.getElementById("txType").value=type;updateTransactionForm();window.scrollTo({top:0,behavior:"smooth"})}
+function updateTransactionForm(){const t=document.getElementById("txType").value;document.getElementById("toAccountBox").classList.toggle("hidden",t!=="transfer");document.getElementById("categoryBox").classList.toggle("hidden",t==="transfer"||t==="adjustment")}
+function resetTransactionForm(){["editId"].forEach(id=>document.getElementById(id).value="");document.getElementById("txType").value="income";document.getElementById("txAmount").value="";document.getElementById("txAccount").value="cash";document.getElementById("txToAccount").value="bank";document.getElementById("txCategory").value="Allowance";document.getElementById("txDescription").value="";document.getElementById("txDate").value=today();document.getElementById("transactionFormTitle").textContent="Add Transaction";document.getElementById("cancelEdit").classList.add("hidden");updateTransactionForm()}
+function saveTransaction(){const id=document.getElementById("editId").value,type=document.getElementById("txType").value,amount=number(document.getElementById("txAmount").value),account=document.getElementById("txAccount").value,toAccount=document.getElementById("txToAccount").value,date=document.getElementById("txDate").value;if(amount<=0||!date){alert("Enter a valid amount and date.");return}if(type==="transfer"&&account===toAccount){alert("Choose two different accounts.");return}const old=id?data.transactions.find(t=>String(t.id)===String(id)):null,tx={id:old?old.id:Date.now().toString(),type,amount,account,toAccount:type==="transfer"?toAccount:"",category:type==="income"||type==="expense"?document.getElementById("txCategory").value:"",description:document.getElementById("txDescription").value.trim(),date,created:old?old.created:Date.now()};if(old)data.transactions[data.transactions.indexOf(old)]=tx;else data.transactions.push(tx);saveData();resetTransactionForm();renderAll();alert("Transaction saved.")}
+function editTransaction(id){const t=data.transactions.find(x=>String(x.id)===String(id));if(!t)return;document.querySelector('[data-page="transactions"]').click();document.getElementById("editId").value=t.id;document.getElementById("txType").value=t.type;document.getElementById("txAmount").value=t.amount;document.getElementById("txAccount").value=t.account;document.getElementById("txToAccount").value=t.toAccount||"bank";document.getElementById("txCategory").value=t.category||"Other Income";document.getElementById("txDescription").value=t.description||"";document.getElementById("txDate").value=t.date||today();document.getElementById("transactionFormTitle").textContent="Edit Transaction";document.getElementById("cancelEdit").classList.remove("hidden");updateTransactionForm();window.scrollTo({top:0,behavior:"smooth"})}
+function deleteTransaction(id){if(!confirm("Delete this transaction? This changes your balances."))return;data.transactions=data.transactions.filter(t=>String(t.id)!==String(id));saveData();renderAll()}
+function accountName(a){return{cash:"Cash",bank:"Bank",ezcash:"eZ Cash"}[a]||a}
+function renderTransactionItem(t){let sign="",color="";if(t.type==="income"){sign="+";color="green"}else if(t.type==="expense"){sign="−";color="red"}let title=t.description||t.category||t.type;if(t.type==="transfer")title=accountName(t.account)+" → "+accountName(t.toAccount);if(t.type==="adjustment")title="Balance Adjustment";return `<div class="transaction"><div style="min-width:0;flex:1"><strong>${escapeHTML(title)}</strong><small>${escapeHTML(t.date||"")} · ${escapeHTML(accountName(t.account))}${t.category?" · "+escapeHTML(t.category):""}</small></div><div style="text-align:right"><strong class="${color}">${sign}${money(t.amount)}</strong><div class="transaction-actions"><button class="icon-btn" onclick="editTransaction('${escapeHTML(t.id)}')">Edit</button><button class="icon-btn" onclick="deleteTransaction('${escapeHTML(t.id)}')">×</button></div></div></div>`}
+function renderTransactions(){const q=document.getElementById("searchTransactions").value.toLowerCase(),tf=document.getElementById("filterType").value,af=document.getElementById("filterAccount").value,items=[...data.transactions].filter(t=>[t.description,t.category,t.type,t.account,t.toAccount,t.date].join(" ").toLowerCase().includes(q)&&(tf==="all"||t.type===tf)&&(af==="all"||t.account===af||t.toAccount===af)).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||number(b.created)-number(a.created));document.getElementById("transactionList").innerHTML=items.length?items.map(renderTransactionItem).join(""):'<div class="empty">No transactions found.</div>'}
+function monthTotals(m){const r={income:0,expense:0};data.transactions.forEach(t=>{if(!t.date||t.date.slice(0,7)!==m)return;if(t.type==="income")r.income+=number(t.amount);if(t.type==="expense")r.expense+=number(t.amount)});return r}
+function pendingAmount(r){return Math.max(0,number(r.amount)-(r.payments||[]).reduce((s,p)=>s+number(p.amount),0))}
+function receivableStatus(r){const paid=(r.payments||[]).reduce((s,p)=>s+number(p.amount),0);return paid<=0?"pending":paid+0.00001>=number(r.amount)?"received":"partial"}
+function renderDashboard(){const b=balances();["cash","bank","ezcash"].forEach(a=>document.getElementById(a==="cash"?"cashBalance":a==="bank"?"bankBalance":"ezcashBalance").textContent=money(b[a]));document.getElementById("totalBalance").textContent=money(b.cash+b.bank+b.ezcash);const t=monthTotals(currentMonth());document.getElementById("monthIncome").textContent=money(t.income);document.getElementById("monthExpense").textContent=money(t.expense);document.getElementById("monthDifference").textContent=money(t.income-t.expense);const recent=[...data.transactions].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||number(b.created)-number(a.created)).slice(0,5);document.getElementById("recentTransactions").innerHTML=recent.length?recent.map(renderTransactionItem).join(""):'<div class="empty">No transactions yet.</div>';const pending=data.receivables.reduce((s,r)=>s+pendingAmount(r),0),count=data.receivables.filter(r=>pendingAmount(r)>0.00001).length;document.getElementById("dashboardReceivable").textContent=money(pending);document.getElementById("dashboardReceivableCount").textContent=count+" pending record(s)";document.getElementById("recentReceivables").innerHTML=data.receivables.length?[...data.receivables].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,4).map(renderReceivableItem).join(""):'<div class="empty">No receivables yet.</div>'}
+
+/* MONEY RECEIVABLE */
+function openReceivableForm(){document.querySelector('[data-page="receivables"]').click();resetReceivableForm();document.getElementById("receivableFormCard").scrollIntoView({behavior:"smooth"})}
+function resetReceivableForm(){document.getElementById("receivableEditId").value="";document.getElementById("recAmount").value="";document.getElementById("recPerson").value="";document.getElementById("recPurpose").value="";document.getElementById("recAccount").value="cash";document.getElementById("recDate").value=today();document.getElementById("recDueDate").value="";document.getElementById("recNotes").value="";document.getElementById("receivableFormTitle").textContent="Add Money Receivable";document.getElementById("cancelReceivableEdit").classList.add("hidden")}
+function saveReceivable(){const id=document.getElementById("receivableEditId").value,amount=number(document.getElementById("recAmount").value),person=document.getElementById("recPerson").value.trim(),purpose=document.getElementById("recPurpose").value.trim(),sourceAccount=document.getElementById("recAccount").value,date=document.getElementById("recDate").value,dueDate=document.getElementById("recDueDate").value,notes=document.getElementById("recNotes").value.trim();if(amount<=0||!person||!purpose||!date){alert("Enter an amount, person, purpose and date.");return}const old=id?data.receivables.find(r=>String(r.id)===String(id)):null;if(old&&amount+0.00001<(old.payments||[]).reduce((s,p)=>s+number(p.amount),0)){alert("The amount cannot be lower than the payments already recorded. Remove or correct payments first.");return}const rec={id:old?old.id:Date.now().toString(),amount,person,purpose,sourceAccount:old?(old.sourceAccount||sourceAccount):sourceAccount,date,dueDate,notes,payments:old?(old.payments||[]):[]};if(old)data.receivables[data.receivables.indexOf(old)]=rec;else data.receivables.push(rec);saveData();resetReceivableForm();renderAll();alert(old?"Receivable updated. Account balances have been recalculated.":"Money lent recorded. "+money(amount)+" deducted from "+accountName(sourceAccount)+".")}
+function addReceivablePayment(id){const r=data.receivables.find(x=>String(x.id)===String(id));if(!r)return;const remaining=pendingAmount(r);if(remaining<=0.00001){alert("This receivable is already fully received.");return}const raw=prompt("Amount received (remaining: "+money(remaining)+")");if(raw===null)return;const amount=number(raw);if(amount<=0||amount>remaining+0.00001){alert("Enter an amount greater than zero and no more than the remaining amount.");return}const account=prompt("Where was the money received? Type cash, bank or ezcash.","cash");if(account===null)return;const normalized=account.trim().toLowerCase();if(!ACCOUNTS.includes(normalized)){alert("Account must be cash, bank or ezcash.");return}const date=prompt("Date received (YYYY-MM-DD). Leave blank for today:",today());if(date===null)return;const actualDate=date.trim()||today();if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(actualDate)){alert("Use date format YYYY-MM-DD.");return}r.payments=r.payments||[];r.payments.push({id:Date.now().toString(),amount,account:normalized,date:actualDate,created:Date.now()});saveData();renderAll();alert("Payment recorded. "+money(amount)+" added to "+accountName(normalized)+".")}
+function editReceivable(id){const r=data.receivables.find(x=>String(x.id)===String(id));if(!r)return;document.querySelector('[data-page="receivables"]').click();document.getElementById("receivableEditId").value=r.id;document.getElementById("recAmount").value=r.amount;document.getElementById("recPerson").value=r.person;document.getElementById("recPurpose").value=r.purpose;document.getElementById("recAccount").value=r.sourceAccount||"cash";document.getElementById("recDate").value=r.date||today();document.getElementById("recDueDate").value=r.dueDate||"";document.getElementById("recNotes").value=r.notes||"";document.getElementById("receivableFormTitle").textContent="Edit Receivable";document.getElementById("cancelReceivableEdit").classList.remove("hidden");document.getElementById("receivableFormCard").scrollIntoView({behavior:"smooth"})}
+function deleteReceivable(id){const r=data.receivables.find(x=>String(x.id)===String(id));if(!r)return;if(!confirm("Delete this receivable and its payment history? Previously received amounts will be removed from the calculated account balances."))return;data.receivables=data.receivables.filter(x=>String(x.id)!==String(id));saveData();renderAll()}
+function deleteReceivablePayment(rid,pid){const r=data.receivables.find(x=>String(x.id)===String(rid));if(!r)return;if(!confirm("Delete this received-payment entry? The account balance will be recalculated."))return;r.payments=(r.payments||[]).filter(p=>String(p.id)!==String(pid));saveData();renderAll()}
+function renderReceivableItem(r){const remaining=pendingAmount(r),status=receivableStatus(r),paid=number(r.amount)-remaining;const payments=(r.payments||[]).map(p=>`<div class="result-line"><span class="small">${escapeHTML(p.date)} · ${escapeHTML(accountName(p.account))} · ${money(p.amount)}</span><button class="icon-btn" onclick="deleteReceivablePayment('${escapeHTML(r.id)}','${escapeHTML(p.id)}')">Remove</button></div>`).join("");return `<div class="transaction" style="align-items:flex-start"><div style="min-width:0;flex:1"><strong>${escapeHTML(r.person)} · ${money(r.amount)}</strong><small>${escapeHTML(r.purpose)} · Recorded ${escapeHTML(r.date||"")}${r.dueDate?" · Expected "+escapeHTML(r.dueDate):""}</small><small>${r.notes?escapeHTML(r.notes)+" · ":""}Received ${money(paid)} · Remaining ${money(remaining)}</small><div style="margin-top:7px"><span class="status-pill ${status}">${status==="received"?"Fully received":status==="partial"?"Partially received":"Pending"}</span></div>${payments?`<details style="margin-top:9px"><summary class="small">Payment history (${r.payments.length})</summary>${payments}</details>`:""}</div><div class="transaction-actions"><button class="icon-btn" onclick="addReceivablePayment('${escapeHTML(r.id)}')" ${remaining<=0.00001?"disabled":""}>✓ Receive</button><button class="icon-btn" onclick="editReceivable('${escapeHTML(r.id)}')">Edit</button><button class="icon-btn" onclick="deleteReceivable('${escapeHTML(r.id)}')">×</button></div></div>`}
+function renderReceivables(){const pending=data.receivables.reduce((s,r)=>s+pendingAmount(r),0),received=data.receivables.reduce((s,r)=>s+number(r.amount)-pendingAmount(r),0);document.getElementById("receivablePendingTotal").textContent=money(pending);document.getElementById("receivableReceivedTotal").textContent=money(received);document.getElementById("receivablePendingCount").textContent=data.receivables.filter(r=>pendingAmount(r)>0.00001).length;const q=document.getElementById("recSearch").value.toLowerCase(),person=document.getElementById("recPersonFilter").value.toLowerCase(),purpose=document.getElementById("recPurposeFilter").value.toLowerCase(),status=document.getElementById("recStatusFilter").value,min=document.getElementById("recMin").value,max=document.getElementById("recMax").value,from=document.getElementById("recFrom").value,to=document.getElementById("recTo").value;const list=[...data.receivables].filter(r=>{const text=[r.person,r.purpose,r.notes].join(" ").toLowerCase(),st=receivableStatus(r);return text.includes(q)&&r.person.toLowerCase().includes(person)&&r.purpose.toLowerCase().includes(purpose)&&(status==="all"||st===status)&&(!min||number(r.amount)>=number(min))&&(!max||number(r.amount)<=number(max))&&(!from||(r.date||"")>=from)&&(!to||(r.date||"")<=to)}).sort((a,b)=>(b.date||"").localeCompare(a.date||""));document.getElementById("receivableList").innerHTML=list.length?list.map(renderReceivableItem).join(""):'<div class="empty">No receivable records match these filters.</div>'}
+function clearReceivableFilters(){["recSearch","recPersonFilter","recPurposeFilter","recMin","recMax","recFrom","recTo"].forEach(id=>document.getElementById(id).value="");document.getElementById("recStatusFilter").value="all";renderReceivables()}
+
+/* SAVINGS GOALS */
+function addGoal(){const name=document.getElementById("goalName").value.trim(),target=number(document.getElementById("goalTarget").value);if(!name||target<=0){alert("Enter a goal name and valid target.");return}data.goals.push({id:Date.now().toString(),name,target,saved:0});document.getElementById("goalName").value="";document.getElementById("goalTarget").value="";saveData();renderGoals()}
+function updateGoal(id,direction){const g=data.goals.find(x=>String(x.id)===String(id));if(!g)return;const a=number(prompt("Enter amount to "+(direction>0?"add":"remove")+":"));if(!a||a<=0)return;if(direction<0&&a>g.saved){alert("Cannot remove more than saved.");return}g.saved+=a*direction;saveData();renderGoals()}
+function deleteGoal(id){if(!confirm("Delete this savings goal?"))return;data.goals=data.goals.filter(g=>String(g.id)!==String(id));saveData();renderGoals()}
+function renderGoals(){const el=document.getElementById("goalsList");if(!data.goals.length){el.innerHTML='<div class="card empty">No savings goals yet.</div>';return}el.innerHTML=data.goals.map(g=>{const p=Math.min(100,Math.max(0,g.saved/g.target*100));return `<div class="card"><h3>${escapeHTML(g.name)}</h3><div class="amount">${money(g.saved)}</div><p class="small">Target: ${money(g.target)}</p><div class="progress"><div style="width:${p}%"></div></div><p class="small">${p.toFixed(1)}% completed · ${money(Math.max(0,g.target-g.saved))} remaining</p><div class="btn-row"><button class="btn" onclick="updateGoal('${escapeHTML(g.id)}',1)">Add Savings</button><button class="btn secondary" onclick="updateGoal('${escapeHTML(g.id)}',-1)">Remove Savings</button><button class="btn danger" onclick="deleteGoal('${escapeHTML(g.id)}')">Delete</button></div></div>`}).join("")}
+
+/* ANALYTICS */
+function renderAnalytics(){const m=document.getElementById("analyticsMonth").value||currentMonth(),t=monthTotals(m);document.getElementById("analyticsIncome").textContent=money(t.income);document.getElementById("analyticsExpense").textContent=money(t.expense);const c={};data.transactions.forEach(x=>{if(x.type!=="expense"||!x.date||x.date.slice(0,7)!==m)return;const k=x.category||"Other Expense";c[k]=(c[k]||0)+number(x.amount)});const sorted=Object.entries(c).sort((a,b)=>b[1]-a[1]);document.getElementById("categoryAnalytics").innerHTML=sorted.length?sorted.map(([n,v])=>`<div class="result-line"><span>${escapeHTML(n)}</span><strong>${money(v)}</strong></div>`).join(""):'<div class="empty">No expenses for this month.</div>';drawChart(t)}
+function drawChart(t){const c=document.getElementById("analyticsChart"),ctx=c.getContext("2d"),w=c.width=c.clientWidth*(devicePixelRatio||1),h=c.height=180*(devicePixelRatio||1);ctx.clearRect(0,0,w,h);const max=Math.max(t.income,t.expense,1),bw=Math.min(90,w/4),base=h-25,scale=(h-65)/max;ctx.fillStyle="#42c98b";ctx.fillRect(w*.28-bw/2,base-t.income*scale,bw,t.income*scale);ctx.fillStyle="#ff7272";ctx.fillRect(w*.72-bw/2,base-t.expense*scale,bw,t.expense*scale);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--text");ctx.font="13px Arial";ctx.textAlign="center";ctx.fillText("Income",w*.28,h-7);ctx.fillText("Expenses",w*.72,h-7)}
+
+/* CASH COUNTER */
+function renderNoteRows(){document.getElementById("noteRows").innerHTML=NOTES.map(n=>`<div class="note-row"><span>Rs. ${n.toLocaleString("en-LK")}</span><input type="number" min="0" step="1" id="note-${n}" value="${Math.max(0,Math.floor(number(data.notes[n])))}" oninput="updateCashCounter()"><strong id="note-total-${n}">Rs. 0</strong></div>`).join("");updateCashCounter()}
+function updateCashCounter(){let total=0;NOTES.forEach(n=>{const i=document.getElementById("note-"+n);if(!i)return;const q=Math.max(0,Math.floor(number(i.value)));data.notes[n]=q;const v=n*q;total+=v;document.getElementById("note-total-"+n).textContent=money(v)});document.getElementById("physicalCash").textContent=money(total);const recorded=balances().cash,diff=total-recorded;document.getElementById("recordedCash").textContent=money(recorded);document.getElementById("reconcilePhysical").textContent=money(total);const de=document.getElementById("cashDifference"),st=document.getElementById("cashStatus"),desc=document.getElementById("cashStatusDescription");de.textContent=(diff>0?"+":"")+money(diff);de.className=diff===0?"green":diff>0?"accent":"red";if(Math.abs(diff)<.005){st.textContent="Balanced";st.className="amount green";desc.textContent="Your physical cash matches your recorded cash balance."}else if(diff>0){st.textContent="Extra Cash";st.className="amount accent";desc.textContent="You have "+money(diff)+" more physical cash than recorded."}else{st.textContent="Cash Shortage";st.className="amount red";desc.textContent="You have "+money(Math.abs(diff))+" less physical cash than recorded."}saveData()}
+
+/* SETTINGS, BACKUP AND RESTORE */
+function saveOpeningBalances(){data.opening.cash=number(document.getElementById("openingCash").value);data.opening.bank=number(document.getElementById("openingBank").value);data.opening.ezcash=number(document.getElementById("openingEzcash").value);saveData();renderAll();alert("Opening balances saved.")}
+function setTheme(v){data.settings.theme=v;saveData();applyAppearance()}function setAccent(v){data.settings.accent=v;saveData();applyAppearance()}
+function applyAppearance(){document.body.classList.toggle("light",data.settings.theme==="light");document.documentElement.style.setProperty("--accent",data.settings.accent||"#72a7ff");document.getElementById("themeSelect").value=data.settings.theme||"dark";document.getElementById("accentColor").value=data.settings.accent||"#72a7ff"}
+function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportBackup(){downloadFile("my-wallet-backup-"+today()+".json",JSON.stringify(data,null,2),"application/json")}
+function restoreBackup(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(!p||!Array.isArray(p.transactions)||!p.opening)throw Error();if(!confirm("Restore this backup? Current wallet data will be replaced."))return;const d=defaultData();data={...d,...p,opening:{...d.opening,...p.opening},settings:{...d.settings,...(p.settings||{})},transactions:p.transactions,receivables:Array.isArray(p.receivables)?p.receivables:[],notes:p.notes||{},goals:Array.isArray(p.goals)?p.goals:[]};saveData();location.reload()}catch(x){alert("This is not a valid My Wallet backup.")}};reader.readAsText(f);e.target.value=""}
+function exportCSV(){const rows=[["Date","Type","Amount","Account","Transfer To","Category","Description"]];data.transactions.forEach(t=>rows.push([t.date||"",t.type||"",t.amount||0,accountName(t.account),accountName(t.toAccount),t.category||"",t.description||""]));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");downloadFile("my-wallet-transactions-"+today()+".csv",csv,"text/csv;charset=utf-8")}
+
+function renderAll(){renderDashboard();renderTransactions();renderReceivables();renderGoals();renderAnalytics();renderNoteRows();document.getElementById("openingCash").value=data.opening.cash;document.getElementById("openingBank").value=data.opening.bank;document.getElementById("openingEzcash").value=data.opening.ezcash}
+document.getElementById("txDate").value=today();document.getElementById("recDate").value=today();document.getElementById("analyticsMonth").value=currentMonth();applyAppearance();updateTransactionForm();renderAll();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.log("Service worker registration failed:",e)));
+
+/* PWA INSTALL BUTTON */
+let installPrompt=null;const downloadBtn=document.getElementById("downloadAppBtn");let appInstalled=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+function updateDownloadButton(){if(window.scrollY>150&&!appInstalled&&installPrompt)downloadBtn.classList.add("show");else downloadBtn.classList.remove("show")}
+window.addEventListener("scroll",updateDownloadButton);window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;updateDownloadButton()});
+downloadBtn.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();const result=await installPrompt.userChoice;if(result.outcome==="accepted")downloadBtn.classList.remove("show");installPrompt=null});
+window.addEventListener("appinstalled",()=>{appInstalled=true;downloadBtn.classList.remove("show")});
 </script>
-  <button id="downloadAppBtn" class="download-app-btn">
-  ↓ Download My Wallet
-</button>
 </body>
 </html>
